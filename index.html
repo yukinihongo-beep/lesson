@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>Yuki — Online Japanese Lessons from Tokyo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #faf9f6;
+  --bg-warm: #f4f0e8;
+  --bg-deep: #1c1c28;
+  --ink: #1c1c28;
+  --ink-mid: #4b4b5c;
+  --ink-soft: #8b8b9a;
+  --vermillion: #e85d3a;
+  --vermillion-soft: rgba(232,93,58,0.07);
+  --vermillion-glow: rgba(232,93,58,0.15);
+  --teal: #2d6a5a;
+  --teal-soft: rgba(45,106,90,0.08);
+  --gold: #c4973b;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --r: 14px;
+  --r-lg: 20px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; color-scheme: light only; background: var(--bg) !important; }
+body {
+  font-family: var(--font-body); background: var(--bg) !important;
+  color: var(--ink); line-height: 1.7; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  html, body { background: #faf9f6 !important; color: #1c1c28 !important; }
+  nav { background: rgba(250,249,246,0.95) !important; }
+  section, .about, .pricing, .reviews, footer { color: #1c1c28 !important; }
+  .trust-strip { background: #1c1c28 !important; color: #faf9f6 !important; }
+  .cta-section { background: #1c1c28 !important; }
+  .cta-section h2, .cta-section p { color: #faf9f6 !important; }
+  .price-card, .review-card { background: white !important; color: #1c1c28 !important; }
+  h1, h2, h3 { color: #1c1c28 !important; }
+  .cta-section h2 { color: #faf9f6 !important; }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,249,246,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+}
+.nav-logo {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--ink-mid); font-size: 0.88rem;
+  font-weight: 500; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--vermillion); }
+.nav-book {
+  background: var(--vermillion) !important; color: white !important;
+  padding: 0.55rem 1.3rem; border-radius: 8px;
+  font-weight: 600 !important; font-size: 0.85rem !important;
+  transition: all 0.25s !important;
+}
+.nav-book:hover { opacity: 0.9; transform: translateY(-1px); }
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 26px; height: 18px; position: relative; z-index: 110;
+}
+.hamburger span {
+  display: block; width: 100%; height: 1.5px; background: var(--ink);
+  position: absolute; left: 0; transition: all 0.3s; border-radius: 1px;
+}
+.hamburger span:nth-child(1) { top: 0; }
+.hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.hamburger span:nth-child(3) { bottom: 0; }
+.hamburger.open span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+/* ── LAYOUT ── */
+section { padding: 5.5rem 2rem; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* ── HERO ── */
+.hero {
+  padding: 8rem 2rem 4rem; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: '日本語'; position: absolute;
+  right: -1.5rem; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-jp); font-size: clamp(8rem, 18vw, 16rem);
+  font-weight: 700; color: rgba(0,0,0,0.02);
+  writing-mode: vertical-rl; pointer-events: none;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 400px;
+  gap: 4rem; align-items: center;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--vermillion-soft); color: var(--vermillion);
+  padding: 0.4rem 0.9rem; border-radius: 6px;
+  font-size: 0.8rem; font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero-tag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--vermillion);
+  animation: blink 2s ease infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700; line-height: 1.2;
+  margin-bottom: 1.5rem; letter-spacing: -0.01em;
+}
+.hero h1 .accent { color: var(--vermillion); }
+.hero h1 em {
+  font-style: italic; font-weight: 500;
+}
+.hero-desc {
+  font-size: 1.1rem; color: var(--ink-mid);
+  max-width: 460px; margin-bottom: 2.5rem;
+  line-height: 1.85;
+}
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.8rem; border-radius: 10px;
+  text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  transition: all 0.25s; border: 2px solid transparent;
+}
+.btn-fill {
+  background: var(--vermillion); color: white;
+  border-color: var(--vermillion);
+}
+.btn-fill:hover { background: #d14e2d; border-color: #d14e2d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,58,0.25); }
+.btn-outline {
+  background: transparent; color: var(--ink);
+  border-color: rgba(0,0,0,0.12);
+}
+.btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+/* Hero photo */
+.hero-photo-wrap { position: relative; }
+.hero-photo {
+  width: 100%; aspect-ratio: 3/4;
+  border-radius: var(--r-lg);
+  overflow: hidden; position: relative;
+  background: linear-gradient(160deg, var(--bg-warm), var(--vermillion-soft));
+  box-shadow: 0 24px 64px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-photo-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: var(--ink-soft); font-size: 0.85rem; text-align: center;
+}
+.hero-photo-placeholder .ph-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.hero-photo-placeholder small { font-size: 0.72rem; opacity: 0.6; margin-top: 0.25rem; }
+.hero-float {
+  position: absolute; background: white;
+  border-radius: var(--r); padding: 0.9rem 1.1rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03);
+  z-index: 5;
+}
+.hf-top {
+  top: -16px; right: -32px;
+  animation: bob 5s ease-in-out infinite;
+}
+.hf-bot {
+  bottom: 32px; left: -40px;
+  animation: bob 5s ease-in-out 1.5s infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hf-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 0.15rem; }
+.hf-label { font-weight: 600; font-size: 0.82rem; }
+.hf-sub { font-size: 0.72rem; color: var(--ink-soft); }
+.hf-jp { font-family: var(--font-jp); font-size: 1.15rem; font-weight: 700; color: var(--teal); }
+.hf-reading { font-size: 0.7rem; color: var(--ink-soft); margin-top: 0.1rem; }
+
+/* ── TRUST STRIP ── */
+.trust-strip {
+  background: var(--bg-deep); color: white;
+  padding: 2.5rem 2rem;
+}
+.trust-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: center; gap: 4rem;
+  flex-wrap: wrap;
+}
+.trust-item { text-align: center; }
+.trust-val {
+  font-family: var(--font-display); font-size: 2rem;
+  font-weight: 700; display: block; line-height: 1.1;
+}
+.trust-label { font-size: 0.78rem; opacity: 0.6; margin-top: 0.3rem; font-weight: 300; }
+
+/* ── ABOUT ── */
+.about { background: var(--bg); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start;
+}
+.about-label {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--vermillion);
+  margin-bottom: 1rem;
+}
+.about h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700; line-height: 1.3;
+  margin-bottom: 1.25rem;
+}
+.about p { color: var(--ink-mid); margin-bottom: 1rem; line-height: 1.9; }
+.about-highlights {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 1.5rem;
+}
+.highlight-item {
+  padding: 1.25rem; border-radius: var(--r);
+  border: 1px solid rgba(0,0,0,0.06);
+  background: white;
+}
+.highlight-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.highlight-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.highlight-desc { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.6; }
+
+/* Right column - What a lesson looks like */
+.lesson-preview {
+  background: white; border-radius: var(--r-lg);
+  padding: 2rem; border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.lp-title {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--teal); margin-bottom: 1.5rem;
+}
+.lp-step {
+  display: flex; gap: 1rem; margin-bottom: 1.25rem;
+  align-items: flex-start;
+}
+.lp-step:last-child { margin-bottom: 0; }
+.lp-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--vermillion-soft); color: var(--vermillion);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+}
+.lp-step-title { font-weight: 600; font-size: 0.9rem; }
+.lp-step-desc { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+
+/* ── PRICING ── */
+.pricing { background: var(--bg-warm); }
+.pricing-header { text-align: center; margin-bottom: 3rem; }
+.pricing-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700; margin-bottom: 0.75rem;
+}
+.pricing-header p { color: var(--ink-mid); max-width: 480px; margin: 0 auto; }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.price-card {
+  background: white; border-radius: var(--r-lg);
+  padding: 2.25rem 1.75rem; position: relative;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  transition: all 0.3s;
+  display: flex; flex-direction: column;
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.price-card.popular {
+  border-color: var(--vermillion);
+  box-shadow: 0 4px 24px rgba(232,93,58,0.12);
+}
+.popular-tag {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--vermillion); color: white;
+  font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.9rem;
+  border-radius: 6px; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.price-emoji { font-size: 2rem; margin-bottom: 1rem; }
+.price-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;
+}
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.2rem; font-weight: 700; color: var(--vermillion);
+  line-height: 1; margin-bottom: 0.1rem;
+}
+.price-amount-sub {
+  font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 1rem;
+}
+.price-desc {
+  font-size: 0.88rem; color: var(--ink-mid); line-height: 1.8;
+  margin-bottom: 1.5rem; flex: 1;
+}
+.price-features { list-style: none; margin-bottom: 1.75rem; }
+.price-features li {
+  font-size: 0.84rem; color: var(--ink-mid);
+  padding: 0.35rem 0; display: flex; align-items: center; gap: 0.5rem;
+}
+.price-features li::before { content: '✓'; color: var(--teal); font-weight: 700; }
+.price-btn {
+  display: block; text-align: center; padding: 0.8rem;
+  border-radius: 10px; text-decoration: none;
+  font-weight: 600; font-size: 0.9rem;
+  transition: all 0.25s;
+}
+.price-btn-fill { background: var(--vermillion); color: white; }
+.price-btn-fill:hover { background: #d14e2d; }
+.price-btn-outline {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid rgba(0,0,0,0.12);
+}
+.price-btn-outline:hover { border-color: var(--ink); }
+
+/* ── REVIEWS ── */
+.reviews { background: var(--bg); }
+.reviews-header { text-align: center; margin-bottom: 3rem; }
+.reviews-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700; margin-bottom: 0.5rem;
+}
+.reviews-header p { color: var(--ink-soft); }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.review-card {
+  background: white; border-radius: var(--r-lg);
+  padding: 2rem 1.75rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+.review-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+.review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem; }
+.review-text {
+  font-size: 0.92rem; color: var(--ink-mid);
+  line-height: 1.85; margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.review-author { display: flex; align-items: center; gap: 0.75rem; }
+.review-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: white;
+}
+.av-1 { background: var(--vermillion); }
+.av-2 { background: var(--teal); }
+.av-3 { background: var(--gold); }
+.review-name { font-weight: 600; font-size: 0.88rem; }
+.review-info { font-size: 0.73rem; color: var(--ink-soft); }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--bg-deep); color: white;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,93,58,0.08), transparent 70%);
+  top: -200px; left: 50%; transform: translateX(-50%);
+}
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; margin-bottom: 1rem;
+  color: white; position: relative;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.55);
+  max-width: 460px; margin: 0 auto 2.5rem;
+  position: relative;
+}
+.cta-section .btn { position: relative; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 2rem; text-align: center;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+footer p { font-size: 0.78rem; color: var(--ink-soft); }
+footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.no-observer .fade-in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .pricing-grid, .reviews-grid, .about-highlights { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  section { padding: 3.5rem 1.25rem; }
+  .hero { padding: 6.5rem 1.25rem 3rem; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; inset: 0;
+    background: var(--bg); z-index: 105;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .nav-links.open a { font-size: 1.2rem; }
+  .hamburger { display: block; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-content { display: flex; flex-direction: column; align-items: center; }
+  .hero-desc { text-align: center; }
+  .hero::after { display: none; }
+  .hero-photo-wrap { max-width: 240px; margin: 2.5rem auto 0; }
+  .hero-float { display: none; }
+  .trust-inner { gap: 2rem; }
+  .trust-val { font-size: 1.6rem; }
+  .about-highlights { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Yuki</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#pricing" onclick="closeMenu()">Pricing</a></li>
+      <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+      <li><a href="#book" class="nav-book" onclick="closeMenu()">Book a Lesson</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Accepting new students
+        </div>
+        <h1>Your Japanese,<br><em>made</em> <span class="accent">natural.</span></h1>
+        <p class="hero-desc">
+          Personalized 1-on-1 lessons with a native teacher based in Tokyo.
+          Build real conversation skills at your own pace — from anywhere in the world.
+        </p>
+        <div class="hero-actions">
+          <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">Book a Trial Lesson →</a>
+          <a href="#pricing" class="btn btn-outline">View Pricing</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo">
+          <!-- Replace with: <img src="your-photo.jpg" alt="Yuki — Japanese Teacher"> -->
+          <div class="hero-photo-placeholder">
+            <span class="ph-icon">📷</span>
+            Your photo here
+            <small>600 × 800px recommended</small>
+          </div>
+        </div>
+        <div class="hero-float hf-top">
+          <div class="hf-stars">★★★★★</div>
+          <div class="hf-label">Best teacher I've had!</div>
+          <div class="hf-sub">— a happy student</div>
+        </div>
+        <div class="hero-float hf-bot">
+          <div class="hf-jp">食べましょう！</div>
+          <div class="hf-reading">tabemashō — "let's eat!"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-val">500+</span>
+      <span class="trust-label">Lessons taught</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">50+</span>
+      <span class="trust-label">Happy students</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">5.0 ★</span>
+      <span class="trust-label">Average rating</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val">10 yrs</span>
+      <span class="trust-label">In Japanese education</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-in">
+        <p class="about-label">About Me</p>
+        <h2>Hi, I'm Yuki — 10 years in Japanese language education.</h2>
+        <p>
+          I spent three years as a Japanese course coordinator at an international
+          organization, designing curricula and supporting learners from diverse
+          backgrounds. For the past seven years, I've been teaching 1-on-1 online lessons
+          to students all over the world — from complete beginners to advanced learners.
+        </p>
+        <p>
+          My approach is simple: we focus on Japanese you'll actually use in real life,
+          not just textbook drills. Every lesson is tailored to your goals and pace.
+          Whether you want to chat confidently on your next trip to Japan, pass an exam,
+          or connect with Japanese culture on a deeper level — I'm here to help.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item fade-in">
+            <div class="highlight-icon">🗣️</div>
+            <div class="highlight-title">Conversation-First</div>
+            <div class="highlight-desc">Speak from day one — no memorizing lists in silence.</div>
+          </div>
+          <div class="highlight-item fade-in">
+            <div class="highlight-icon">📝</div>
+            <div class="highlight-title">Lesson Notes</div>
+            <div class="highlight-desc">Detailed notes sent after every session for easy review.</div>
+          </div>
+          <div class="highlight-item fade-in">
+            <div class="highlight-icon">🎯</div>
+            <div class="highlight-title">Fully Personalized</div>
+            <div class="highlight-desc">Grammar, vocab, and topics matched to your interests.</div>
+          </div>
+          <div class="highlight-item fade-in">
+            <div class="highlight-icon">🌏</div>
+            <div class="highlight-title">Flexible Schedule</div>
+            <div class="highlight-desc">Book times that work for your timezone.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-preview fade-in">
+        <p class="lp-title">What a Lesson Looks Like</p>
+        <div class="lp-step">
+          <div class="lp-num">1</div>
+          <div>
+            <div class="lp-step-title">Warm-up conversation</div>
+            <div class="lp-step-desc">We chat about your week to get you thinking in Japanese.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-num">2</div>
+          <div>
+            <div class="lp-step-title">Today's focus</div>
+            <div class="lp-step-desc">New grammar, vocabulary, or a skill based on your learning plan.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-num">3</div>
+          <div>
+            <div class="lp-step-title">Practice & role-play</div>
+            <div class="lp-step-desc">Use what you learned in realistic scenarios and conversations.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-num">4</div>
+          <div>
+            <div class="lp-step-title">Lesson notes delivered</div>
+            <div class="lp-step-desc">Review everything we covered — grammar, words, and examples.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <p class="about-label">Pricing</p>
+      <h2>Simple, transparent pricing.</h2>
+      <p>No subscriptions. No hidden fees. All lessons are billed in Japanese yen (¥).</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card fade-in">
+        <div class="price-emoji">👋</div>
+        <div class="price-name">Trial Lesson</div>
+        <div class="price-amount">¥1,500</div>
+        <div class="price-amount-sub">≈ $10 USD · 45 minutes</div>
+        <p class="price-desc">
+          Perfect for first-timers. I'll check your level, understand your goals,
+          and create a learning plan just for you.
+        </p>
+        <ul class="price-features">
+          <li>Level assessment</li>
+          <li>Custom learning plan</li>
+          <li>No commitment required</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/trial" class="price-btn price-btn-outline" target="_blank">Book a Trial</a>
+      </div>
+
+      <div class="price-card popular fade-in">
+        <span class="popular-tag">MOST POPULAR</span>
+        <div class="price-emoji">🎯</div>
+        <div class="price-name">Standard 60</div>
+        <div class="price-amount">¥4,000</div>
+        <div class="price-amount-sub">≈ $27 USD · 60 minutes</div>
+        <p class="price-desc">
+          A balanced session covering grammar, vocabulary, and conversation —
+          fully tailored to your level and goals.
+        </p>
+        <ul class="price-features">
+          <li>Personalized content</li>
+          <li>Lesson notes included</li>
+          <li>Flexible scheduling</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/lesson60" class="price-btn price-btn-fill" target="_blank">Book a Lesson</a>
+      </div>
+
+      <div class="price-card fade-in">
+        <div class="price-emoji">⏳</div>
+        <div class="price-name">Standard 90</div>
+        <div class="price-amount">¥5,500</div>
+        <div class="price-amount-sub">≈ $37 USD · 90 minutes</div>
+        <p class="price-desc">
+          More time to go deeper. Great for intensive practice sessions
+          or working through challenging topics at a comfortable pace.
+        </p>
+        <ul class="price-features">
+          <li>Extended practice time</li>
+          <li>Lesson notes included</li>
+          <li>Best value per minute</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/lesson90" class="price-btn price-btn-outline" target="_blank">Book 90 min</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <p class="about-label">Student Reviews</p>
+      <h2>What my students say.</h2>
+      <p>Real feedback from real learners.</p>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "Yuki's lessons are incredibly well-structured. The notes she sends
+          after each session make reviewing so much easier — I actually look
+          forward to studying between lessons."
+        </p>
+        <div class="review-author">
+          <div class="review-av av-1">A</div>
+          <div>
+            <p class="review-name">Alex</p>
+            <p class="review-info">USA · Intermediate</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "The grammar explanations are clear and always come with real-life
+          examples. Yuki helped me pass JLPT N3 — couldn't have done it without her!"
+        </p>
+        <div class="review-author">
+          <div class="review-av av-2">S</div>
+          <div>
+            <p class="review-name">Sarah</p>
+            <p class="review-info">UK · Upper-Intermediate</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "As a total beginner, I was nervous — but Yuki made me feel
+          comfortable from the first lesson. She adapts to my pace perfectly
+          and keeps things fun."
+        </p>
+        <div class="review-author">
+          <div class="review-av av-3">M</div>
+          <div>
+            <p class="review-name">Marco</p>
+            <p class="review-info">Brazil · Beginner</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="book">
+  <div class="container">
+    <h2>Ready to start?</h2>
+    <p>Book a trial lesson and let's build a plan that works for you. I can't wait to meet you.</p>
+    <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">Book Your Trial — ¥1,500 →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Yuki &mdash; Online Japanese Lessons from Tokyo &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">Contact</a></p>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+});
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// Fade-in with fallback
+const els = document.querySelectorAll('.fade-in');
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  els.forEach(el => obs.observe(el));
+  // Fallback: if elements are still hidden after 2s, show them
+  setTimeout(() => {
+    els.forEach(el => el.classList.add('visible'));
+  }, 2000);
+} else {
+  // No IntersectionObserver support — show everything
+  document.body.classList.add('no-observer');
+}
+</script>
+
+</body>
+</html>
