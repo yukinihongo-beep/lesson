@@ -38,6 +38,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 [lang-ja] { font-family: var(--font-jp), var(--font-body); }
+[hidden] { display: none !important; }
 
 @media (prefers-color-scheme: dark) {
   html, body { background: #faf9f6 !important; color: #1c1c28 !important; }
@@ -328,13 +329,13 @@ section { padding: 5.5rem 2rem; }
 }
 .price-emoji { font-size: 2rem; margin-bottom: 1rem; }
 .price-name {
-  font-family: var(--font-display);
-  font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;
 }
 .price-name[lang-ja] { font-family: var(--font-jp); font-size: 1.15rem; }
 .price-amount {
-  font-family: var(--font-display);
-  font-size: 2.2rem; font-weight: 700; color: var(--vermillion);
+  font-family: var(--font-body);
+  font-size: 2.4rem; font-weight: 700; color: var(--vermillion);
   line-height: 1; margin-bottom: 0.1rem;
 }
 .price-amount-sub {
@@ -566,14 +567,14 @@ footer a:hover { text-decoration: underline; }
 <div class="trust-strip">
   <div class="trust-inner">
     <div class="trust-item">
-      <span class="trust-val">500+</span>
+      <span class="trust-val">6,000+</span>
       <span class="trust-label i18n-en">Lessons taught</span>
       <span class="trust-label i18n-ja" hidden>レッスン実施数</span>
     </div>
     <div class="trust-item">
-      <span class="trust-val">50+</span>
-      <span class="trust-label i18n-en">Happy students</span>
-      <span class="trust-label i18n-ja" hidden>満足した生徒数</span>
+      <span class="trust-val">2,000+</span>
+      <span class="trust-label i18n-en">Students taught</span>
+      <span class="trust-label i18n-ja" hidden>指導した生徒数</span>
     </div>
     <div class="trust-item">
       <span class="trust-val">5.0 ★</span>
