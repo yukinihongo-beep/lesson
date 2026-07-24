@@ -37,6 +37,7 @@ body {
   color: var(--ink); line-height: 1.7; font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
+[lang-ja] { font-family: var(--font-jp), var(--font-body); }
 
 @media (prefers-color-scheme: dark) {
   html, body { background: #faf9f6 !important; color: #1c1c28 !important; }
@@ -60,7 +61,7 @@ nav {
 .nav-inner {
   max-width: 1080px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 2rem;
+  padding: 1rem 2rem; gap: 1rem;
 }
 .nav-logo {
   font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
@@ -79,6 +80,18 @@ nav {
   transition: all 0.25s !important;
 }
 .nav-book:hover { opacity: 0.9; transform: translateY(-1px); }
+.nav-right { display: flex; align-items: center; gap: 1.25rem; }
+.lang-switch {
+  display: flex; gap: 2px; background: rgba(0,0,0,0.05);
+  padding: 3px; border-radius: 8px; flex-shrink: 0;
+}
+.lang-btn {
+  border: none; background: transparent; cursor: pointer;
+  padding: 0.35rem 0.65rem; border-radius: 6px;
+  font-family: var(--font-body); font-size: 0.75rem; font-weight: 600;
+  color: var(--ink-mid); transition: all 0.2s;
+}
+.lang-btn.active { background: white; color: var(--vermillion); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 .hamburger {
   display: none; background: none; border: none; cursor: pointer;
   width: 26px; height: 18px; position: relative; z-index: 110;
@@ -135,10 +148,12 @@ section { padding: 5.5rem 2rem; }
   font-weight: 700; line-height: 1.2;
   margin-bottom: 1.5rem; letter-spacing: -0.01em;
 }
+.hero h1[lang-ja] { font-family: var(--font-jp); font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
 .hero h1 .accent { color: var(--vermillion); }
 .hero h1 em {
   font-style: italic; font-weight: 500;
 }
+.hero h1[lang-ja] em { font-style: normal; color: var(--vermillion); }
 .hero-desc {
   font-size: 1.1rem; color: var(--ink-mid);
   max-width: 460px; margin-bottom: 2.5rem;
@@ -238,6 +253,7 @@ section { padding: 5.5rem 2rem; }
   font-weight: 700; line-height: 1.3;
   margin-bottom: 1.25rem;
 }
+.about h2[lang-ja] { font-family: var(--font-jp); font-size: clamp(1.55rem, 2.6vw, 2rem); }
 .about p { color: var(--ink-mid); margin-bottom: 1rem; line-height: 1.9; }
 .about-highlights {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -284,6 +300,7 @@ section { padding: 5.5rem 2rem; }
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 700; margin-bottom: 0.75rem;
 }
+.pricing-header h2[lang-ja] { font-family: var(--font-jp); font-size: clamp(1.55rem, 2.6vw, 2rem); }
 .pricing-header p { color: var(--ink-mid); max-width: 480px; margin: 0 auto; }
 .pricing-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -314,6 +331,7 @@ section { padding: 5.5rem 2rem; }
   font-family: var(--font-display);
   font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;
 }
+.price-name[lang-ja] { font-family: var(--font-jp); font-size: 1.15rem; }
 .price-amount {
   font-family: var(--font-display);
   font-size: 2.2rem; font-weight: 700; color: var(--vermillion);
@@ -354,6 +372,7 @@ section { padding: 5.5rem 2rem; }
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 700; margin-bottom: 0.5rem;
 }
+.reviews-header h2[lang-ja] { font-family: var(--font-jp); font-size: clamp(1.55rem, 2.6vw, 2rem); }
 .reviews-header p { color: var(--ink-soft); }
 .reviews-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -372,6 +391,7 @@ section { padding: 5.5rem 2rem; }
   line-height: 1.85; margin-bottom: 1.5rem;
   font-style: italic;
 }
+.review-text[lang-ja] { font-style: normal; }
 .review-author { display: flex; align-items: center; gap: 0.75rem; }
 .review-av {
   width: 38px; height: 38px; border-radius: 50%;
@@ -401,6 +421,7 @@ section { padding: 5.5rem 2rem; }
   font-weight: 700; margin-bottom: 1rem;
   color: white; position: relative;
 }
+.cta-section h2[lang-ja] { font-family: var(--font-jp); font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .cta-section p {
   color: rgba(255,255,255,0.55);
   max-width: 460px; margin: 0 auto 2.5rem;
@@ -413,8 +434,12 @@ footer {
   padding: 2rem 2rem; text-align: center;
   border-top: 1px solid rgba(0,0,0,0.05);
 }
-footer p { font-size: 0.78rem; color: var(--ink-soft); }
+footer p { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+footer p:last-child { margin-bottom: 0; }
 footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
+footer a:hover { text-decoration: underline; }
+.footer-links { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; font-size: 0.78rem; }
+.footer-links a { color: var(--ink-soft); }
 
 /* ── ANIMATIONS ── */
 .fade-in {
@@ -462,14 +487,20 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
   <div class="nav-inner">
     <a href="#" class="nav-logo">Yuki</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about" onclick="closeMenu()">About</a></li>
-      <li><a href="#pricing" onclick="closeMenu()">Pricing</a></li>
-      <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
-      <li><a href="#book" class="nav-book" onclick="closeMenu()">Book a Lesson</a></li>
+      <li><a href="#about" onclick="closeMenu()"><span class="i18n-en">About</span><span class="i18n-ja" hidden>自己紹介</span></a></li>
+      <li><a href="#pricing" onclick="closeMenu()"><span class="i18n-en">Pricing</span><span class="i18n-ja" hidden>料金</span></a></li>
+      <li><a href="#reviews" onclick="closeMenu()"><span class="i18n-en">Reviews</span><span class="i18n-ja" hidden>レビュー</span></a></li>
+      <li><a href="#book" class="nav-book" onclick="closeMenu()"><span class="i18n-en">Book a Lesson</span><span class="i18n-ja" hidden>レッスンを予約</span></a></li>
     </ul>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -480,16 +511,28 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
       <div class="hero-content">
         <div class="hero-tag">
           <span class="hero-tag-dot"></span>
-          Accepting new students
+          <span class="i18n-en">Accepting new students</span>
+          <span class="i18n-ja" hidden>生徒募集中</span>
         </div>
-        <h1>Your Japanese,<br><em>made</em> <span class="accent">natural.</span></h1>
-        <p class="hero-desc">
+        <h1 class="i18n-en">Your Japanese,<br><em>made</em> <span class="accent">natural.</span></h1>
+        <h1 class="i18n-ja" lang-ja hidden>あなたの日本語が、<br><em>自然</em>に<span class="accent">なる。</span></h1>
+        <p class="hero-desc i18n-en">
           Personalized 1-on-1 lessons with a native teacher based in Tokyo.
           Build real conversation skills at your own pace — from anywhere in the world.
         </p>
+        <p class="hero-desc i18n-ja" hidden>
+          東京在住のネイティブ講師による、完全個別のマンツーマンレッスン。
+          世界のどこにいても、自分のペースで本物の会話力を身につけられます。
+        </p>
         <div class="hero-actions">
-          <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">Book a Trial Lesson →</a>
-          <a href="#pricing" class="btn btn-outline">View Pricing</a>
+          <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">
+            <span class="i18n-en">Book a Trial Lesson →</span>
+            <span class="i18n-ja" hidden>体験レッスンを予約 →</span>
+          </a>
+          <a href="#pricing" class="btn btn-outline">
+            <span class="i18n-en">View Pricing</span>
+            <span class="i18n-ja" hidden>料金を見る</span>
+          </a>
         </div>
       </div>
       <div class="hero-photo-wrap">
@@ -497,14 +540,18 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
           <!-- Replace with: <img src="your-photo.jpg" alt="Yuki — Japanese Teacher"> -->
           <div class="hero-photo-placeholder">
             <span class="ph-icon">📷</span>
-            Your photo here
-            <small>600 × 800px recommended</small>
+            <span class="i18n-en">Your photo here</span>
+            <span class="i18n-ja" hidden>ここに写真が入ります</span>
+            <small class="i18n-en">600 × 800px recommended</small>
+            <small class="i18n-ja" hidden>推奨サイズ 600×800px</small>
           </div>
         </div>
         <div class="hero-float hf-top">
           <div class="hf-stars">★★★★★</div>
-          <div class="hf-label">Best teacher I've had!</div>
-          <div class="hf-sub">— a happy student</div>
+          <div class="hf-label i18n-en">Best teacher I've had!</div>
+          <div class="hf-label i18n-ja" hidden>今まで出会った中で最高の先生！</div>
+          <div class="hf-sub i18n-en">— a happy student</div>
+          <div class="hf-sub i18n-ja" hidden>— 満足した生徒より</div>
         </div>
         <div class="hero-float hf-bot">
           <div class="hf-jp">食べましょう！</div>
@@ -520,19 +567,24 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
   <div class="trust-inner">
     <div class="trust-item">
       <span class="trust-val">500+</span>
-      <span class="trust-label">Lessons taught</span>
+      <span class="trust-label i18n-en">Lessons taught</span>
+      <span class="trust-label i18n-ja" hidden>レッスン実施数</span>
     </div>
     <div class="trust-item">
       <span class="trust-val">50+</span>
-      <span class="trust-label">Happy students</span>
+      <span class="trust-label i18n-en">Happy students</span>
+      <span class="trust-label i18n-ja" hidden>満足した生徒数</span>
     </div>
     <div class="trust-item">
       <span class="trust-val">5.0 ★</span>
-      <span class="trust-label">Average rating</span>
+      <span class="trust-label i18n-en">Average rating</span>
+      <span class="trust-label i18n-ja" hidden>平均評価</span>
     </div>
     <div class="trust-item">
-      <span class="trust-val">10 yrs</span>
-      <span class="trust-label">In Japanese education</span>
+      <span class="trust-val i18n-en">10 yrs</span>
+      <span class="trust-val i18n-ja" hidden>10年</span>
+      <span class="trust-label i18n-en">In Japanese education</span>
+      <span class="trust-label i18n-ja" hidden>日本語教育歴</span>
     </div>
   </div>
 </div>
@@ -542,71 +594,102 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
   <div class="container">
     <div class="about-grid">
       <div class="fade-in">
-        <p class="about-label">About Me</p>
-        <h2>Hi, I'm Yuki — 10 years in Japanese language education.</h2>
-        <p>
+        <p class="about-label i18n-en">About Me</p>
+        <p class="about-label i18n-ja" hidden>自己紹介</p>
+        <h2 class="i18n-en">Hi, I'm Yuki — 10 years in Japanese language education.</h2>
+        <h2 class="i18n-ja" lang-ja hidden>はじめまして、ユキです。日本語教育歴10年。</h2>
+        <p class="i18n-en">
           I spent three years as a Japanese course coordinator at an international
           organization, designing curricula and supporting learners from diverse
           backgrounds. For the past seven years, I've been teaching 1-on-1 online lessons
           to students all over the world — from complete beginners to advanced learners.
         </p>
-        <p>
+        <p class="i18n-ja" hidden>
+          国際的な機関で3年間、日本語コースのコーディネーターとしてカリキュラム作成や
+          多様な背景を持つ学習者のサポートに携わってきました。この7年間は、世界中の
+          生徒さんにオンラインでマンツーマンレッスンを行っています。まったくの初心者から
+          上級者まで、幅広いレベルに対応しています。
+        </p>
+        <p class="i18n-en">
           My approach is simple: we focus on Japanese you'll actually use in real life,
           not just textbook drills. Every lesson is tailored to your goals and pace.
           Whether you want to chat confidently on your next trip to Japan, pass an exam,
           or connect with Japanese culture on a deeper level — I'm here to help.
         </p>
+        <p class="i18n-ja" hidden>
+          私の考え方はシンプルです。教科書の反復練習だけでなく、実生活で本当に使える
+          日本語にフォーカスします。レッスンはすべて、あなたの目標とペースに合わせて
+          調整します。次の日本旅行で自信を持って話したい方も、試験に合格したい方も、
+          日本文化をより深く理解したい方も、全力でサポートします。
+        </p>
         <div class="about-highlights">
           <div class="highlight-item fade-in">
             <div class="highlight-icon">🗣️</div>
-            <div class="highlight-title">Conversation-First</div>
-            <div class="highlight-desc">Speak from day one — no memorizing lists in silence.</div>
+            <div class="highlight-title i18n-en">Conversation-First</div>
+            <div class="highlight-title i18n-ja" hidden>会話重視</div>
+            <div class="highlight-desc i18n-en">Speak from day one — no memorizing lists in silence.</div>
+            <div class="highlight-desc i18n-ja" hidden>初日から話します。黙って単語を暗記するだけの授業ではありません。</div>
           </div>
           <div class="highlight-item fade-in">
             <div class="highlight-icon">📝</div>
-            <div class="highlight-title">Lesson Notes</div>
-            <div class="highlight-desc">Detailed notes sent after every session for easy review.</div>
+            <div class="highlight-title i18n-en">Lesson Notes</div>
+            <div class="highlight-title i18n-ja" hidden>レッスンノート</div>
+            <div class="highlight-desc i18n-en">Detailed notes sent after every session for easy review.</div>
+            <div class="highlight-desc i18n-ja" hidden>毎回のレッスン後に詳しいノートをお送りし、復習しやすくします。</div>
           </div>
           <div class="highlight-item fade-in">
             <div class="highlight-icon">🎯</div>
-            <div class="highlight-title">Fully Personalized</div>
-            <div class="highlight-desc">Grammar, vocab, and topics matched to your interests.</div>
+            <div class="highlight-title i18n-en">Fully Personalized</div>
+            <div class="highlight-title i18n-ja" hidden>完全オーダーメイド</div>
+            <div class="highlight-desc i18n-en">Grammar, vocab, and topics matched to your interests.</div>
+            <div class="highlight-desc i18n-ja" hidden>文法・単語・トピックをあなたの興味に合わせて調整します。</div>
           </div>
           <div class="highlight-item fade-in">
             <div class="highlight-icon">🌏</div>
-            <div class="highlight-title">Flexible Schedule</div>
-            <div class="highlight-desc">Book times that work for your timezone.</div>
+            <div class="highlight-title i18n-en">Flexible Schedule</div>
+            <div class="highlight-title i18n-ja" hidden>柔軟なスケジュール</div>
+            <div class="highlight-desc i18n-en">Book times that work for your timezone.</div>
+            <div class="highlight-desc i18n-ja" hidden>あなたのタイムゾーンに合わせて予約できます。</div>
           </div>
         </div>
       </div>
       <div class="lesson-preview fade-in">
-        <p class="lp-title">What a Lesson Looks Like</p>
+        <p class="lp-title i18n-en">What a Lesson Looks Like</p>
+        <p class="lp-title i18n-ja" hidden>レッスンの流れ</p>
         <div class="lp-step">
           <div class="lp-num">1</div>
           <div>
-            <div class="lp-step-title">Warm-up conversation</div>
-            <div class="lp-step-desc">We chat about your week to get you thinking in Japanese.</div>
+            <div class="lp-step-title i18n-en">Warm-up conversation</div>
+            <div class="lp-step-title i18n-ja" hidden>ウォームアップ会話</div>
+            <div class="lp-step-desc i18n-en">We chat about your week to get you thinking in Japanese.</div>
+            <div class="lp-step-desc i18n-ja" hidden>最近の出来事について話しながら、日本語で考える頭に切り替えます。</div>
           </div>
         </div>
         <div class="lp-step">
           <div class="lp-num">2</div>
           <div>
-            <div class="lp-step-title">Today's focus</div>
-            <div class="lp-step-desc">New grammar, vocabulary, or a skill based on your learning plan.</div>
+            <div class="lp-step-title i18n-en">Today's focus</div>
+            <div class="lp-step-title i18n-ja" hidden>今日のテーマ</div>
+            <div class="lp-step-desc i18n-en">New grammar, vocabulary, or a skill based on your learning plan.</div>
+            <div class="lp-step-desc i18n-ja" hidden>学習プランに沿って、新しい文法・単語・スキルを学びます。</div>
           </div>
         </div>
         <div class="lp-step">
           <div class="lp-num">3</div>
           <div>
-            <div class="lp-step-title">Practice & role-play</div>
-            <div class="lp-step-desc">Use what you learned in realistic scenarios and conversations.</div>
+            <div class="lp-step-title i18n-en">Practice & role-play</div>
+            <div class="lp-step-title i18n-ja" hidden>練習とロールプレイ</div>
+            <div class="lp-step-desc i18n-en">Use what you learned in realistic scenarios and conversations.</div>
+            <div class="lp-step-desc i18n-ja" hidden>学んだことを、実際の会話やシナリオで使ってみます。</div>
           </div>
         </div>
         <div class="lp-step">
           <div class="lp-num">4</div>
           <div>
-            <div class="lp-step-title">Lesson notes delivered</div>
-            <div class="lp-step-desc">Review everything we covered — grammar, words, and examples.</div>
+            <div class="lp-step-title i18n-en">Lesson notes delivered</div>
+            <div class="lp-step-title i18n-ja" hidden>レッスンノートをお届け</div>
+            <div class="lp-step-desc i18n-en">Review everything we covered — grammar, words, and examples.</div>
+            <div class="lp-step-desc i18n-ja" hidden>文法・単語・例文など、学んだ内容をまとめて復習できます。</div>
           </div>
         </div>
       </div>
@@ -618,62 +701,110 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="pricing-header">
-      <p class="about-label">Pricing</p>
-      <h2>Simple, transparent pricing.</h2>
-      <p>No subscriptions. No hidden fees. All lessons are billed in Japanese yen (¥).</p>
+      <p class="about-label i18n-en">Pricing</p>
+      <p class="about-label i18n-ja" hidden>料金</p>
+      <h2 class="i18n-en">Simple, transparent pricing.</h2>
+      <h2 class="i18n-ja" lang-ja hidden>シンプルで分かりやすい料金設定。</h2>
+      <p class="i18n-en">No subscriptions. No hidden fees. All lessons are billed in US dollars (USD) and processed securely via Stripe.</p>
+      <p class="i18n-ja" hidden>定期契約はありません。隠れた料金もありません。すべてのレッスンは米ドル（USD）で表示され、Stripeにより安全に決済されます。</p>
+      <p class="i18n-en" style="font-size:0.8rem; margin-top:0.5rem;">See our <a href="refund-policy.html" style="color:var(--vermillion); font-weight:600;">Refund & Cancellation Policy</a> before booking.</p>
+      <p class="i18n-ja" hidden style="font-size:0.8rem; margin-top:0.5rem;">ご予約の前に<a href="refund-policy.html" style="color:var(--vermillion); font-weight:600;">返金・キャンセルポリシー</a>をご確認ください。</p>
     </div>
     <div class="pricing-grid">
 
       <div class="price-card fade-in">
         <div class="price-emoji">👋</div>
-        <div class="price-name">Trial Lesson</div>
-        <div class="price-amount">¥1,500</div>
-        <div class="price-amount-sub">≈ $10 USD · 45 minutes</div>
-        <p class="price-desc">
+        <div class="price-name i18n-en">Trial Lesson</div>
+        <div class="price-name i18n-ja" hidden>体験レッスン</div>
+        <div class="price-amount">$10</div>
+        <div class="price-amount-sub i18n-en">45 minutes</div>
+        <div class="price-amount-sub i18n-ja" hidden>45分</div>
+        <p class="price-desc i18n-en">
           Perfect for first-timers. I'll check your level, understand your goals,
           and create a learning plan just for you.
         </p>
-        <ul class="price-features">
+        <p class="price-desc i18n-ja" hidden>
+          初めての方に最適です。レベルを確認し、目標をお伺いした上で、
+          あなただけの学習プランを作成します。
+        </p>
+        <ul class="price-features i18n-en">
           <li>Level assessment</li>
           <li>Custom learning plan</li>
           <li>No commitment required</li>
         </ul>
-        <a href="https://cal.com/yuki-japanese/trial" class="price-btn price-btn-outline" target="_blank">Book a Trial</a>
+        <ul class="price-features i18n-ja" hidden>
+          <li>レベルチェック</li>
+          <li>オーダーメイドの学習プラン</li>
+          <li>契約の縛りなし</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/trial" class="price-btn price-btn-outline" target="_blank">
+          <span class="i18n-en">Book a Trial</span>
+          <span class="i18n-ja" hidden>体験レッスンを予約</span>
+        </a>
       </div>
 
       <div class="price-card popular fade-in">
-        <span class="popular-tag">MOST POPULAR</span>
+        <span class="popular-tag i18n-en">MOST POPULAR</span>
+        <span class="popular-tag i18n-ja" hidden>一番人気</span>
         <div class="price-emoji">🎯</div>
-        <div class="price-name">Standard 60</div>
-        <div class="price-amount">¥4,000</div>
-        <div class="price-amount-sub">≈ $27 USD · 60 minutes</div>
-        <p class="price-desc">
+        <div class="price-name i18n-en">Standard 60</div>
+        <div class="price-name i18n-ja" hidden>スタンダード60</div>
+        <div class="price-amount">$25</div>
+        <div class="price-amount-sub i18n-en">60 minutes</div>
+        <div class="price-amount-sub i18n-ja" hidden>60分</div>
+        <p class="price-desc i18n-en">
           A balanced session covering grammar, vocabulary, and conversation —
           fully tailored to your level and goals.
         </p>
-        <ul class="price-features">
+        <p class="price-desc i18n-ja" hidden>
+          文法・単語・会話をバランスよく学べるセッションです。
+          あなたのレベルと目標に合わせて完全にカスタマイズします。
+        </p>
+        <ul class="price-features i18n-en">
           <li>Personalized content</li>
           <li>Lesson notes included</li>
           <li>Flexible scheduling</li>
         </ul>
-        <a href="https://cal.com/yuki-japanese/lesson60" class="price-btn price-btn-fill" target="_blank">Book a Lesson</a>
+        <ul class="price-features i18n-ja" hidden>
+          <li>パーソナライズされた内容</li>
+          <li>レッスンノート付き</li>
+          <li>柔軟な予約</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/lesson60" class="price-btn price-btn-fill" target="_blank">
+          <span class="i18n-en">Book a Lesson</span>
+          <span class="i18n-ja" hidden>レッスンを予約</span>
+        </a>
       </div>
 
       <div class="price-card fade-in">
         <div class="price-emoji">⏳</div>
-        <div class="price-name">Standard 90</div>
-        <div class="price-amount">¥5,500</div>
-        <div class="price-amount-sub">≈ $37 USD · 90 minutes</div>
-        <p class="price-desc">
+        <div class="price-name i18n-en">Standard 90</div>
+        <div class="price-name i18n-ja" hidden>スタンダード90</div>
+        <div class="price-amount">$35</div>
+        <div class="price-amount-sub i18n-en">90 minutes</div>
+        <div class="price-amount-sub i18n-ja" hidden>90分</div>
+        <p class="price-desc i18n-en">
           More time to go deeper. Great for intensive practice sessions
           or working through challenging topics at a comfortable pace.
         </p>
-        <ul class="price-features">
+        <p class="price-desc i18n-ja" hidden>
+          じっくり学べる90分です。集中的な練習や、難しいトピックに
+          自分のペースで取り組みたい方に最適です。
+        </p>
+        <ul class="price-features i18n-en">
           <li>Extended practice time</li>
           <li>Lesson notes included</li>
           <li>Best value per minute</li>
         </ul>
-        <a href="https://cal.com/yuki-japanese/lesson90" class="price-btn price-btn-outline" target="_blank">Book 90 min</a>
+        <ul class="price-features i18n-ja" hidden>
+          <li>たっぷりの練習時間</li>
+          <li>レッスンノート付き</li>
+          <li>分単価が一番お得</li>
+        </ul>
+        <a href="https://cal.com/yuki-japanese/lesson90" class="price-btn price-btn-outline" target="_blank">
+          <span class="i18n-en">Book 90 min</span>
+          <span class="i18n-ja" hidden>90分レッスンを予約</span>
+        </a>
       </div>
 
     </div>
@@ -684,55 +815,73 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
 <section class="reviews" id="reviews">
   <div class="container">
     <div class="reviews-header">
-      <p class="about-label">Student Reviews</p>
-      <h2>What my students say.</h2>
-      <p>Real feedback from real learners.</p>
+      <p class="about-label i18n-en">Student Reviews</p>
+      <p class="about-label i18n-ja" hidden>生徒さんの声</p>
+      <h2 class="i18n-en">What my students say.</h2>
+      <h2 class="i18n-ja" lang-ja hidden>生徒さんからの評価。</h2>
+      <p class="i18n-en">Real feedback from real learners.</p>
+      <p class="i18n-ja" hidden>実際に学んでいる生徒さんの、リアルな声です。</p>
     </div>
     <div class="reviews-grid">
 
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">
+        <p class="review-text i18n-en">
           "Yuki's lessons are incredibly well-structured. The notes she sends
           after each session make reviewing so much easier — I actually look
           forward to studying between lessons."
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「ユキ先生のレッスンはとても体系的です。毎回送ってくれるノートのおかげで
+          復習がぐっと楽になり、レッスンの合間の勉強が楽しみになりました。」
         </p>
         <div class="review-author">
           <div class="review-av av-1">A</div>
           <div>
             <p class="review-name">Alex</p>
-            <p class="review-info">USA · Intermediate</p>
+            <p class="review-info i18n-en">USA · Intermediate</p>
+            <p class="review-info i18n-ja" hidden>アメリカ・中級</p>
           </div>
         </div>
       </div>
 
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">
+        <p class="review-text i18n-en">
           "The grammar explanations are clear and always come with real-life
           examples. Yuki helped me pass JLPT N3 — couldn't have done it without her!"
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「文法の説明がとても分かりやすく、いつも実生活の例を交えてくれます。
+          ユキ先生のおかげでJLPT N3に合格できました。先生なしでは無理でした！」
         </p>
         <div class="review-author">
           <div class="review-av av-2">S</div>
           <div>
             <p class="review-name">Sarah</p>
-            <p class="review-info">UK · Upper-Intermediate</p>
+            <p class="review-info i18n-en">UK · Upper-Intermediate</p>
+            <p class="review-info i18n-ja" hidden>イギリス・中上級</p>
           </div>
         </div>
       </div>
 
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
-        <p class="review-text">
+        <p class="review-text i18n-en">
           "As a total beginner, I was nervous — but Yuki made me feel
           comfortable from the first lesson. She adapts to my pace perfectly
           and keeps things fun."
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「完全な初心者で緊張していましたが、最初のレッスンからユキ先生の
+          おかげで安心できました。私のペースに完璧に合わせてくれて、楽しく学べています。」
         </p>
         <div class="review-author">
           <div class="review-av av-3">M</div>
           <div>
             <p class="review-name">Marco</p>
-            <p class="review-info">Brazil · Beginner</p>
+            <p class="review-info i18n-en">Brazil · Beginner</p>
+            <p class="review-info i18n-ja" hidden>ブラジル・初級</p>
           </div>
         </div>
       </div>
@@ -744,15 +893,31 @@ footer a { color: var(--vermillion); text-decoration: none; font-weight: 500; }
 <!-- CTA -->
 <section class="cta-section" id="book">
   <div class="container">
-    <h2>Ready to start?</h2>
-    <p>Book a trial lesson and let's build a plan that works for you. I can't wait to meet you.</p>
-    <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">Book Your Trial — ¥1,500 →</a>
+    <h2 class="i18n-en">Ready to start?</h2>
+    <h2 class="i18n-ja" lang-ja hidden>始める準備はできましたか？</h2>
+    <p class="i18n-en">Book a trial lesson and let's build a plan that works for you. I can't wait to meet you.</p>
+    <p class="i18n-ja" hidden>体験レッスンを予約して、あなたに合ったプランを一緒に作りましょう。お会いできるのを楽しみにしています。</p>
+    <a href="https://cal.com/yuki-japanese/trial" class="btn btn-fill" target="_blank">
+      <span class="i18n-en">Book Your Trial — $10 →</span>
+      <span class="i18n-ja" hidden>体験レッスンを予約 — $10 →</span>
+    </a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <p>&copy; 2026 Yuki &mdash; Online Japanese Lessons from Tokyo &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">Contact</a></p>
+  <p class="i18n-en">&copy; 2026 Yuki &mdash; Online Japanese Lessons from Tokyo &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">Contact</a></p>
+  <p class="i18n-ja" hidden>&copy; 2026 ユキ &mdash; 東京発オンライン日本語レッスン &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">お問い合わせ</a></p>
+  <p class="footer-links i18n-en">
+    <a href="refund-policy.html">Refund & Cancellation Policy</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="tokusho.html">Legal Notice (特定商取引法)</a>
+  </p>
+  <p class="footer-links i18n-ja" hidden>
+    <a href="refund-policy.html">返金・キャンセルポリシー</a>
+    <a href="privacy-policy.html">プライバシーポリシー</a>
+    <a href="tokusho.html">特定商取引法に基づく表記</a>
+  </p>
 </footer>
 
 <script>
@@ -768,6 +933,20 @@ function closeMenu() {
   document.getElementById('navLinks').classList.remove('open');
   document.getElementById('hamburger').classList.remove('open');
 }
+
+// ── Language toggle ──
+function setLang(lang) {
+  document.querySelectorAll('.i18n-en').forEach(el => el.hidden = (lang !== 'en'));
+  document.querySelectorAll('.i18n-ja').forEach(el => el.hidden = (lang !== 'ja'));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('site-lang', lang); } catch (e) {}
+}
+(function initLang() {
+  let saved = 'en';
+  try { saved = localStorage.getItem('site-lang') || 'en'; } catch (e) {}
+  setLang(saved);
+})();
 
 // Fade-in with fallback
 const els = document.querySelectorAll('.fade-in');

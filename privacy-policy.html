@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Yuki Japanese Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#faf9f6; --ink:#1c1c28; --ink-mid:#4b4b5c; --ink-soft:#8b8b9a;
+    --vermillion:#e85d3a; --teal:#2d6a5a;
+    --font-display:'Playfair Display', Georgia, serif;
+    --font-body:'Outfit', system-ui, sans-serif;
+    --font-jp:'Noto Sans JP', sans-serif;
+  }
+  body{font-family:var(--font-body); background:var(--bg); color:var(--ink); line-height:1.8;}
+  [lang-ja]{ font-family: var(--font-jp); }
+  .wrap{max-width:720px; margin:0 auto; padding:4rem 1.5rem 5rem;}
+  .top-row{display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;}
+  a.back{color:var(--vermillion); text-decoration:none; font-size:0.85rem; font-weight:600;}
+  .lang-switch{ display:flex; gap:2px; background:rgba(0,0,0,0.05); padding:3px; border-radius:8px; }
+  .lang-btn{ border:none; background:transparent; cursor:pointer; padding:0.35rem 0.65rem; border-radius:6px; font-family:var(--font-body); font-size:0.75rem; font-weight:600; color:var(--ink-mid); }
+  .lang-btn.active{ background:white; color:var(--vermillion); box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+  h1{font-family:var(--font-display); font-size:2.1rem; margin:1.5rem 0 0.5rem;}
+  h1[lang-ja]{ font-family:var(--font-jp); font-size:1.8rem; }
+  .updated{color:var(--ink-soft); font-size:0.85rem; margin-bottom:2.5rem;}
+  h2{font-family:var(--font-display); font-size:1.25rem; margin:2.25rem 0 0.75rem;}
+  h2[lang-ja]{ font-family:var(--font-jp); font-size:1.15rem; }
+  p{color:var(--ink-mid); margin-bottom:1rem;}
+  ul{margin:0 0 1rem 1.25rem; color:var(--ink-mid);}
+  li{margin-bottom:0.5rem;}
+  strong{color:var(--ink);}
+  footer{margin-top:3rem; padding-top:1.5rem; border-top:1px solid rgba(0,0,0,0.08); font-size:0.8rem; color:var(--ink-soft);}
+  footer a{color:var(--vermillion); text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-row">
+    <a class="back" href="index.html">← <span class="i18n-en">Back to home</span><span class="i18n-ja" hidden>ホームに戻る</span></a>
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+
+  <h1 class="i18n-en">Privacy Policy</h1>
+  <h1 class="i18n-ja" lang-ja hidden>プライバシーポリシー</h1>
+  <p class="updated i18n-en">Last updated: July 2026 &nbsp;·&nbsp; Services provided by Yuki Kawashima</p>
+  <p class="updated i18n-ja" hidden>最終更新日: 2026年7月 &nbsp;·&nbsp; サービス提供者: 川島 友来（Yuki Kawashima）</p>
+
+  <p class="i18n-en">
+    This page explains what information we collect when you visit this site or book a lesson,
+    and how it is used.
+  </p>
+  <p class="i18n-ja" hidden>
+    このページでは、当サイトをご利用いただく際やレッスンをご予約いただく際に収集する情報と、
+    その利用方法について説明します。
+  </p>
+
+  <h2 class="i18n-en">Information we collect</h2>
+  <h2 class="i18n-ja" lang-ja hidden>収集する情報</h2>
+  <ul class="i18n-en">
+    <li><strong>Booking details:</strong> your name, email address, and preferred lesson times, collected via Cal.com when you schedule a lesson.</li>
+    <li><strong>Payment information:</strong> handled entirely by Stripe. We never see or store your full card number — Stripe provides us only with confirmation that payment was received.</li>
+    <li><strong>Basic usage data:</strong> standard hosting logs from Vercel (e.g. page requests), used only for keeping the site running securely.</li>
+  </ul>
+  <ul class="i18n-ja" hidden>
+    <li><strong>予約情報:</strong> レッスンをご予約いただく際にCal.com経由で収集する、お名前・メールアドレス・希望レッスン日時。</li>
+    <li><strong>決済情報:</strong> すべてStripeが処理します。当方がカード番号の全体を見たり保存したりすることはありません。Stripeからは決済完了の確認のみを受け取ります。</li>
+    <li><strong>基本的な利用データ:</strong> Vercelの標準的なホスティングログ（ページリクエストなど）。サイトを安全に稼働させる目的でのみ使用します。</li>
+  </ul>
+
+  <h2 class="i18n-en">How we use your information</h2>
+  <h2 class="i18n-ja" lang-ja hidden>情報の利用目的</h2>
+  <ul class="i18n-en">
+    <li>To schedule, confirm, and remind you about lessons.</li>
+    <li>To send lesson notes and follow-up materials after a session.</li>
+    <li>To process payments and refunds.</li>
+    <li>To respond to questions you send us.</li>
+  </ul>
+  <ul class="i18n-ja" hidden>
+    <li>レッスンの予約・確認・リマインドのため。</li>
+    <li>レッスン後のノートやフォローアップ資料をお送りするため。</li>
+    <li>決済および返金処理のため。</li>
+    <li>お問い合わせへの対応のため。</li>
+  </ul>
+  <p class="i18n-en">We do not sell or share your personal information with third parties for marketing purposes.</p>
+  <p class="i18n-ja" hidden>個人情報を第三者にマーケティング目的で販売・提供することはありません。</p>
+
+  <h2 class="i18n-en">Third-party services we use</h2>
+  <h2 class="i18n-ja" lang-ja hidden>利用している外部サービス</h2>
+  <ul class="i18n-en">
+    <li><strong>Stripe</strong> — payment processing. See <a href="https://stripe.com/privacy" style="color:var(--vermillion);" target="_blank" rel="noopener">Stripe's Privacy Policy</a>.</li>
+    <li><strong>Cal.com</strong> — lesson scheduling.</li>
+    <li><strong>Vercel</strong> — website hosting.</li>
+  </ul>
+  <ul class="i18n-ja" hidden>
+    <li><strong>Stripe</strong> — 決済処理。<a href="https://stripe.com/privacy" style="color:var(--vermillion);" target="_blank" rel="noopener">Stripeのプライバシーポリシー</a>をご覧ください。</li>
+    <li><strong>Cal.com</strong> — レッスンのスケジュール管理。</li>
+    <li><strong>Vercel</strong> — サイトのホスティング。</li>
+  </ul>
+
+  <h2 class="i18n-en">Data retention</h2>
+  <h2 class="i18n-ja" lang-ja hidden>データの保存期間</h2>
+  <p class="i18n-en">
+    We keep booking and payment records for as long as needed for bookkeeping, tax, and
+    customer-support purposes, and no longer than legally required.
+  </p>
+  <p class="i18n-ja" hidden>
+    予約・決済の記録は、記帳・税務・カスタマーサポートに必要な期間、法律で定められた範囲内で保存します。
+  </p>
+
+  <h2 class="i18n-en">Your rights</h2>
+  <h2 class="i18n-ja" lang-ja hidden>お客様の権利</h2>
+  <p class="i18n-en">
+    You can request a copy of the personal information we hold about you, ask us to correct it,
+    or ask us to delete it (subject to legal record-keeping requirements) at any time by emailing
+    <a href="mailto:yuki.nihongo@gmail.com" style="color:var(--vermillion); font-weight:600;">yuki.nihongo@gmail.com</a>.
+  </p>
+  <p class="i18n-ja" hidden>
+    当方が保有するお客様の個人情報の開示・訂正・削除（法令上の記録保持義務がある範囲を除く）を、
+    いつでも <a href="mailto:yuki.nihongo@gmail.com" style="color:var(--vermillion); font-weight:600;">yuki.nihongo@gmail.com</a> までご請求いただけます。
+  </p>
+
+  <h2 class="i18n-en">Contact</h2>
+  <h2 class="i18n-ja" lang-ja hidden>お問い合わせ</h2>
+  <p class="i18n-en">
+    Questions about this policy can be sent to
+    <a href="mailto:yuki.nihongo@gmail.com" style="color:var(--vermillion); font-weight:600;">yuki.nihongo@gmail.com</a>.
+  </p>
+  <p class="i18n-ja" hidden>
+    本ポリシーに関するご質問は
+    <a href="mailto:yuki.nihongo@gmail.com" style="color:var(--vermillion); font-weight:600;">yuki.nihongo@gmail.com</a> までお願いします。
+  </p>
+
+  <footer>
+    <p class="i18n-en"><a href="refund-policy.html">Refund & Cancellation Policy</a> &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+    <p class="i18n-ja" hidden><a href="refund-policy.html">返金・キャンセルポリシー</a> &nbsp;·&nbsp; <a href="index.html">ホーム</a></p>
+  </footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.i18n-en').forEach(el => el.hidden = (lang !== 'en'));
+  document.querySelectorAll('.i18n-ja').forEach(el => el.hidden = (lang !== 'ja'));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('site-lang', lang); } catch (e) {}
+}
+(function initLang() {
+  let saved = 'en';
+  try { saved = localStorage.getItem('site-lang') || 'en'; } catch (e) {}
+  setLang(saved);
+})();
+</script>
+</body>
+</html>
