@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light only">
-<title>Yuki — Online Japanese Lessons from Tokyo</title>
+<title>Yuki — Online Japanese Lessons from Japan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -293,6 +293,27 @@ section { padding: 5.5rem 2rem; }
 .lp-step-title { font-weight: 600; font-size: 0.9rem; }
 .lp-step-desc { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
 
+/* ── ABOUT GALLERY ── */
+.about-gallery { margin-top: 3rem; }
+.about-gallery-title {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--vermillion);
+  text-align: center; margin-bottom: 1.25rem;
+}
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.gallery-item {
+  position: relative; border-radius: var(--r); overflow: hidden;
+  aspect-ratio: 4/3; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.6rem 0.9rem 0.6rem; font-size: 0.8rem; font-weight: 600;
+  color: white; background: linear-gradient(transparent, rgba(0,0,0,0.65));
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+
 /* ── PRICING ── */
 .pricing { background: var(--bg-warm); }
 .pricing-header { text-align: center; margin-bottom: 3rem; }
@@ -518,11 +539,11 @@ footer a:hover { text-decoration: underline; }
         <h1 class="i18n-en">Your Japanese,<br><em>made</em> <span class="accent">natural.</span></h1>
         <h1 class="i18n-ja" lang-ja hidden>あなたの日本語が、<br><em>自然</em>に<span class="accent">なる。</span></h1>
         <p class="hero-desc i18n-en">
-          Personalized 1-on-1 lessons with a native teacher based in Tokyo.
+          Personalized 1-on-1 lessons with a native teacher based in Japan.
           Build real conversation skills at your own pace — from anywhere in the world.
         </p>
         <p class="hero-desc i18n-ja" hidden>
-          東京在住のネイティブ講師による、完全個別のマンツーマンレッスン。
+          日本在住のネイティブ講師による、完全個別のマンツーマンレッスン。
           世界のどこにいても、自分のペースで本物の会話力を身につけられます。
         </p>
         <div class="hero-actions">
@@ -561,24 +582,24 @@ footer a:hover { text-decoration: underline; }
   <div class="trust-inner">
     <div class="trust-item">
       <span class="trust-val">6,000+</span>
-      <span class="trust-label i18n-en">Lessons taught</span>
-      <span class="trust-label i18n-ja" hidden>レッスン実施数</span>
+      <span class="trust-label i18n-en">Hours taught</span>
+      <span class="trust-label i18n-ja" hidden>レッスン時間</span>
     </div>
     <div class="trust-item">
-      <span class="trust-val">2,000+</span>
-      <span class="trust-label i18n-en">Students taught</span>
-      <span class="trust-label i18n-ja" hidden>指導した生徒数</span>
+      <span class="trust-val">20+</span>
+      <span class="trust-label i18n-en">Countries taught</span>
+      <span class="trust-label i18n-ja" hidden>指導した国</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-val i18n-en">7+ yrs</span>
+      <span class="trust-val i18n-ja" hidden>7年+</span>
+      <span class="trust-label i18n-en">Teaching experience</span>
+      <span class="trust-label i18n-ja" hidden>指導歴</span>
     </div>
     <div class="trust-item">
       <span class="trust-val">5.0 ★</span>
-      <span class="trust-label i18n-en">Average rating</span>
-      <span class="trust-label i18n-ja" hidden>平均評価</span>
-    </div>
-    <div class="trust-item">
-      <span class="trust-val i18n-en">10 yrs</span>
-      <span class="trust-val i18n-ja" hidden>10年</span>
-      <span class="trust-label i18n-en">In Japanese education</span>
-      <span class="trust-label i18n-ja" hidden>日本語教育歴</span>
+      <span class="trust-label i18n-en">iTalki rating</span>
+      <span class="trust-label i18n-ja" hidden>iTalki評価</span>
     </div>
   </div>
 </div>
@@ -590,60 +611,70 @@ footer a:hover { text-decoration: underline; }
       <div class="fade-in">
         <p class="about-label i18n-en">About Me</p>
         <p class="about-label i18n-ja" hidden>自己紹介</p>
-        <h2 class="i18n-en">Hi, I'm Yuki — 10 years in Japanese language education.</h2>
-        <h2 class="i18n-ja" lang-ja hidden>はじめまして、ユキです。日本語教育歴10年。</h2>
+        <h2 class="i18n-en">Hi, I'm Yuki — a professional Japanese teacher with 6,000+ hours of experience.</h2>
+        <h2 class="i18n-ja" lang-ja hidden>はじめまして、ユキです。6,000時間以上の指導経験を持つ日本語教師です。</h2>
         <p class="i18n-en">
-          I spent three years as a Japanese course coordinator at an international
-          organization, designing curricula and supporting learners from diverse
-          backgrounds. For the past seven years, I've been teaching 1-on-1 online lessons
-          to students all over the world — from complete beginners to advanced learners.
+          Over the past 7+ years, I've taught students from more than 20 countries — in
+          language schools, universities, government-supported programs, and online. I also
+          spent three years as a Japanese language course coordinator at the Laos-Japan Center,
+          dispatched by the Japan Foundation.
         </p>
         <p class="i18n-ja" hidden>
-          国際的な機関で3年間、日本語コースのコーディネーターとしてカリキュラム作成や
-          多様な背景を持つ学習者のサポートに携わってきました。この7年間は、世界中の
-          生徒さんにオンラインでマンツーマンレッスンを行っています。まったくの初心者から
-          上級者まで、幅広いレベルに対応しています。
+          この7年以上、語学学校・大学・政府支援プログラム・オンラインで、20カ国以上の
+          生徒さんを指導してきました。また、国際交流基金から派遣され、ラオス日本センターで
+          3年間、日本語コースのコーディネーターも務めました。
         </p>
         <p class="i18n-en">
-          My approach is simple: we focus on Japanese you'll actually use in real life,
-          not just textbook drills. Every lesson is tailored to your goals and pace.
-          Whether you want to chat confidently on your next trip to Japan, pass an exam,
-          or connect with Japanese culture on a deeper level — I'm here to help.
+          Now I work with a small number of students so I can give each learner careful,
+          individual attention. My lessons are never one-size-fits-all — whether you prefer a
+          textbook, conversation practice, or learning through real-world materials, every lesson
+          is built around your goals, learning style, and pace. Rather than just teaching rules,
+          I help you understand how Japanese actually works, so you can use it with confidence.
         </p>
         <p class="i18n-ja" hidden>
-          私の考え方はシンプルです。教科書の反復練習だけでなく、実生活で本当に使える
-          日本語にフォーカスします。レッスンはすべて、あなたの目標とペースに合わせて
-          調整します。次の日本旅行で自信を持って話したい方も、試験に合格したい方も、
-          日本文化をより深く理解したい方も、全力でサポートします。
+          現在は少人数の生徒さんに絞り、お一人おひとりにしっかり向き合うようにしています。
+          レッスンは決して画一的ではありません。教科書でも、会話練習でも、実際の素材を使った
+          学習でも、あなたの目標・学び方・ペースに合わせて組み立てます。ルールをただ教えるのではなく、
+          「日本語がどう成り立っているか」を理解してもらうことで、自信を持って使えるようにします。
+        </p>
+        <p class="i18n-en">
+          During each lesson, we build notes together in a shared Google Doc — your own
+          personalized study notebook to review anytime. I also offer JLPT N5–N2 preparation,
+          with clear English explanations available whenever you need them.
+        </p>
+        <p class="i18n-ja" hidden>
+          レッスン中は、共有のGoogleドキュメントに一緒にノートを作っていきます。これがあなただけの
+          学習ノートになり、いつでも復習できます。JLPT N5〜N2対策にも対応し、必要なときには
+          英語での分かりやすい説明もいたします。
         </p>
         <div class="about-highlights">
           <div class="highlight-item fade-in">
             <div class="highlight-icon">🗣️</div>
-            <div class="highlight-title i18n-en">Conversation-First</div>
-            <div class="highlight-title i18n-ja" hidden>会話重視</div>
-            <div class="highlight-desc i18n-en">Speak from day one — no memorizing lists in silence.</div>
-            <div class="highlight-desc i18n-ja" hidden>初日から話します。黙って単語を暗記するだけの授業ではありません。</div>
+            <div class="highlight-title i18n-en">Conversation + Grammar</div>
+            <div class="highlight-title i18n-ja" hidden>会話＋文法</div>
+            <div class="highlight-desc i18n-en">Build practical Japanese through a balance of speaking and grammar.</div>
+            <div class="highlight-desc i18n-ja" hidden>会話と文法をバランスよく学び、実際に使える日本語を身につけます。</div>
           </div>
           <div class="highlight-item fade-in">
             <div class="highlight-icon">📝</div>
-            <div class="highlight-title i18n-en">Lesson Notes</div>
-            <div class="highlight-title i18n-ja" hidden>レッスンノート</div>
-            <div class="highlight-desc i18n-en">Detailed notes sent after every session for easy review.</div>
-            <div class="highlight-desc i18n-ja" hidden>毎回のレッスン後に詳しいノートをお送りし、復習しやすくします。</div>
+            <div class="highlight-title i18n-en">Your Own Study Notes</div>
+            <div class="highlight-title i18n-ja" hidden>あなただけの学習ノート</div>
+            <div class="highlight-desc i18n-en">We build notes together in a Google Doc — yours to review anytime.</div>
+            <div class="highlight-desc i18n-ja" hidden>Googleドキュメントに一緒にノートを作成。いつでも復習できます。</div>
           </div>
           <div class="highlight-item fade-in">
             <div class="highlight-icon">🎯</div>
             <div class="highlight-title i18n-en">Fully Personalized</div>
             <div class="highlight-title i18n-ja" hidden>完全オーダーメイド</div>
-            <div class="highlight-desc i18n-en">Grammar, vocab, and topics matched to your interests.</div>
-            <div class="highlight-desc i18n-ja" hidden>文法・単語・トピックをあなたの興味に合わせて調整します。</div>
+            <div class="highlight-desc i18n-en">Textbook, conversation, or real-world materials — matched to you.</div>
+            <div class="highlight-desc i18n-ja" hidden>教科書・会話・実際の素材から、あなたに合った方法で学べます。</div>
           </div>
           <div class="highlight-item fade-in">
-            <div class="highlight-icon">🌏</div>
-            <div class="highlight-title i18n-en">Flexible Schedule</div>
-            <div class="highlight-title i18n-ja" hidden>柔軟なスケジュール</div>
-            <div class="highlight-desc i18n-en">Book times that work for your timezone.</div>
-            <div class="highlight-desc i18n-ja" hidden>あなたのタイムゾーンに合わせて予約できます。</div>
+            <div class="highlight-icon">📚</div>
+            <div class="highlight-title i18n-en">JLPT Prep (N5–N2)</div>
+            <div class="highlight-title i18n-ja" hidden>JLPT対策（N5〜N2）</div>
+            <div class="highlight-desc i18n-en">Exam support with clear English explanations whenever you need them.</div>
+            <div class="highlight-desc i18n-ja" hidden>英語での分かりやすい説明付きで、試験対策もサポートします。</div>
           </div>
         </div>
       </div>
@@ -680,11 +711,33 @@ footer a:hover { text-decoration: underline; }
         <div class="lp-step">
           <div class="lp-num">4</div>
           <div>
-            <div class="lp-step-title i18n-en">Lesson notes delivered</div>
-            <div class="lp-step-title i18n-ja" hidden>レッスンノートをお届け</div>
-            <div class="lp-step-desc i18n-en">Review everything we covered — grammar, words, and examples.</div>
-            <div class="lp-step-desc i18n-ja" hidden>文法・単語・例文など、学んだ内容をまとめて復習できます。</div>
+            <div class="lp-step-title i18n-en">Your Google Doc notes</div>
+            <div class="lp-step-title i18n-ja" hidden>Googleドキュメントのノート</div>
+            <div class="lp-step-desc i18n-en">We build your notes together during the lesson — review them anytime.</div>
+            <div class="lp-step-desc i18n-ja" hidden>レッスン中に一緒にノートを作成。いつでも復習できます。</div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-gallery fade-in">
+      <p class="about-gallery-title i18n-en">Teaching around the world</p>
+      <p class="about-gallery-title i18n-ja" hidden>世界で教えてきました</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/teach-singapore.jpg" alt="Teaching a Japanese class in Singapore" loading="lazy">
+          <span class="gallery-cap i18n-en">Singapore</span>
+          <span class="gallery-cap i18n-ja" hidden>シンガポール</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/teach-vietnam.jpg" alt="At a language center in Vietnam" loading="lazy">
+          <span class="gallery-cap i18n-en">Vietnam</span>
+          <span class="gallery-cap i18n-ja" hidden>ベトナム</span>
+        </div>
+        <div class="gallery-item">
+          <img src="images/teach-russia.jpg" alt="Teaching students in Russia" loading="lazy">
+          <span class="gallery-cap i18n-en">Russia</span>
+          <span class="gallery-cap i18n-ja" hidden>ロシア</span>
         </div>
       </div>
     </div>
@@ -701,6 +754,8 @@ footer a:hover { text-decoration: underline; }
       <h2 class="i18n-ja" lang-ja hidden>シンプルで分かりやすい料金設定。</h2>
       <p class="i18n-en">No subscriptions. No hidden fees. All lessons are billed in US dollars (USD) and processed securely via Stripe.</p>
       <p class="i18n-ja" hidden>定期契約はありません。隠れた料金もありません。すべてのレッスンは米ドル（USD）で表示され、Stripeにより安全に決済されます。</p>
+      <p class="i18n-en" style="font-size:0.8rem; margin-top:0.5rem; color:var(--ink-soft);">Prices stay the same through the end of 2026. Any future changes are limited to once or twice a year and kept small — usually just a few dollars (e.g., for exchange rates).</p>
+      <p class="i18n-ja" hidden style="font-size:0.8rem; margin-top:0.5rem; color:var(--ink-soft);">料金は2026年内は据え置きです。以降の改定も年1〜2回まで、小幅で通常は数ドル程度（為替などに応じた調整）です。</p>
       <p class="i18n-en" style="font-size:0.8rem; margin-top:0.5rem;">See our <a href="refund-policy.html" style="color:var(--vermillion); font-weight:600;">Refund & Cancellation Policy</a> before booking.</p>
       <p class="i18n-ja" hidden style="font-size:0.8rem; margin-top:0.5rem;">ご予約の前に<a href="refund-policy.html" style="color:var(--vermillion); font-weight:600;">返金・キャンセルポリシー</a>をご確認ください。</p>
     </div>
@@ -821,20 +876,24 @@ footer a:hover { text-decoration: underline; }
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
         <p class="review-text i18n-en">
-          "Yuki's lessons are incredibly well-structured. The notes she sends
-          after each session make reviewing so much easier — I actually look
-          forward to studying between lessons."
+          "I am currently preparing for the JLPT exam, and Yuki sensei has been
+          incredibly supportive throughout my studies. She patiently explains
+          grammar patterns and new vocabulary… Her lessons are structured and she
+          creates lesson materials for class. She takes the time to write detailed
+          notes for me to review after class."
         </p>
         <p class="review-text i18n-ja" hidden>
-          「ユキ先生のレッスンはとても体系的です。毎回送ってくれるノートのおかげで
-          復習がぐっと楽になり、レッスンの合間の勉強が楽しみになりました。」
+          「現在JLPTの試験に向けて勉強していますが、ユキ先生はずっと親身にサポートして
+          くれています。文法パターンや新しい語彙を根気よく説明してくれて、レッスンは体系的で、
+          授業用の教材も作ってくれます。授業後に復習できるよう、詳しいノートも時間をかけて
+          書いてくれます。」
         </p>
         <div class="review-author">
-          <div class="review-av av-1">A</div>
+          <div class="review-av av-1">S</div>
           <div>
-            <p class="review-name">Alex</p>
-            <p class="review-info i18n-en">USA · Intermediate</p>
-            <p class="review-info i18n-ja" hidden>アメリカ・中級</p>
+            <p class="review-name">Scott</p>
+            <p class="review-info i18n-en">Australia</p>
+            <p class="review-info i18n-ja" hidden>オーストラリア</p>
           </div>
         </div>
       </div>
@@ -842,19 +901,24 @@ footer a:hover { text-decoration: underline; }
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
         <p class="review-text i18n-en">
-          "The grammar explanations are clear and always come with real-life
-          examples. Yuki helped me pass JLPT N3 — couldn't have done it without her!"
+          "Yuki sensei is very experienced, super patient, warm hearted and
+          supportive. The atmosphere of the class is very relaxed and alive. With her
+          teaching experience, she can customize perfectly based on my pace and needs,
+          so everything we talk about is easy to understand and remember. Definitely
+          recommend!"
         </p>
         <p class="review-text i18n-ja" hidden>
-          「文法の説明がとても分かりやすく、いつも実生活の例を交えてくれます。
-          ユキ先生のおかげでJLPT N3に合格できました。先生なしでは無理でした！」
+          「ユキ先生はとても経験豊富で、とても辛抱強く、温かくて親身です。授業の雰囲気は
+          とてもリラックスしていて活気があります。豊富な指導経験から、私のペースやニーズに
+          合わせて完璧にカスタマイズしてくれるので、話す内容がどれも理解しやすく記憶に
+          残ります。本当におすすめです！」
         </p>
         <div class="review-author">
           <div class="review-av av-2">S</div>
           <div>
-            <p class="review-name">Sarah</p>
-            <p class="review-info i18n-en">UK · Upper-Intermediate</p>
-            <p class="review-info i18n-ja" hidden>イギリス・中上級</p>
+            <p class="review-name">Sheen</p>
+            <p class="review-info i18n-en">China</p>
+            <p class="review-info i18n-ja" hidden>中国</p>
           </div>
         </div>
       </div>
@@ -862,20 +926,80 @@ footer a:hover { text-decoration: underline; }
       <div class="review-card fade-in">
         <div class="review-stars">★★★★★</div>
         <p class="review-text i18n-en">
-          "As a total beginner, I was nervous — but Yuki made me feel
-          comfortable from the first lesson. She adapts to my pace perfectly
-          and keeps things fun."
+          "Yuki sensei was very friendly and encouraging. She's able to explain
+          concepts very clearly in Japanese and English. Notes are provided on the
+          topics covered too."
         </p>
         <p class="review-text i18n-ja" hidden>
-          「完全な初心者で緊張していましたが、最初のレッスンからユキ先生の
-          おかげで安心できました。私のペースに完璧に合わせてくれて、楽しく学べています。」
+          「ユキ先生はとてもフレンドリーで、励ましてくれました。日本語でも英語でも、とても
+          分かりやすく説明してくれます。扱ったトピックについてのノートも用意してくれます。」
         </p>
         <div class="review-author">
-          <div class="review-av av-3">M</div>
+          <div class="review-av av-3">K</div>
           <div>
-            <p class="review-name">Marco</p>
-            <p class="review-info i18n-en">Brazil · Beginner</p>
-            <p class="review-info i18n-ja" hidden>ブラジル・初級</p>
+            <p class="review-name">Kelly</p>
+            <p class="review-info i18n-en">Singapore</p>
+            <p class="review-info i18n-ja" hidden>シンガポール</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text i18n-en">
+          "She is a very nice and wonderful teacher. We laughed a lot and I felt
+          comfortable speaking with her :)"
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「とても優しくて素晴らしい先生です。たくさん笑って、安心して話すことができました :)」
+        </p>
+        <div class="review-author">
+          <div class="review-av av-1">M</div>
+          <div>
+            <p class="review-name">Maura</p>
+            <p class="review-info i18n-en">USA</p>
+            <p class="review-info i18n-ja" hidden>アメリカ</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text i18n-en">
+          "Yuki sensei made the class a great experience. I appreciated her patience
+          and enthusiasm. I also thought it was great that she kept a record of new
+          words we learned together for me to review after the class!"
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「ユキ先生のおかげで、とても良い授業体験ができました。先生の忍耐強さと熱意に
+          感謝しています。一緒に学んだ新しい単語を、授業後に復習できるよう記録しておいて
+          くれたのも素晴らしかったです！」
+        </p>
+        <div class="review-author">
+          <div class="review-av av-2">H</div>
+          <div>
+            <p class="review-name">Harsimran</p>
+            <p class="review-info i18n-en">USA</p>
+            <p class="review-info i18n-ja" hidden>アメリカ</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text i18n-en">
+          "Yuki is such a cheerful teacher, so she was really easy to talk to. I
+          truly recommend her. Thank you!"
+        </p>
+        <p class="review-text i18n-ja" hidden>
+          「ユキ先生は明るい先生なので話しやすかったです。本当におすすめの先生。ありがとう。」
+        </p>
+        <div class="review-author">
+          <div class="review-av av-3">J</div>
+          <div>
+            <p class="review-name">Joachim</p>
+            <p class="review-info i18n-en">France</p>
+            <p class="review-info i18n-ja" hidden>フランス</p>
           </div>
         </div>
       </div>
@@ -900,8 +1024,8 @@ footer a:hover { text-decoration: underline; }
 
 <!-- FOOTER -->
 <footer>
-  <p class="i18n-en">&copy; 2026 Yuki &mdash; Online Japanese Lessons from Tokyo &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">Contact</a></p>
-  <p class="i18n-ja" hidden>&copy; 2026 ユキ &mdash; 東京発オンライン日本語レッスン &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">お問い合わせ</a></p>
+  <p class="i18n-en">&copy; 2026 Yuki &mdash; Online Japanese Lessons from Japan &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">Contact</a></p>
+  <p class="i18n-ja" hidden>&copy; 2026 ユキ &mdash; 日本発オンライン日本語レッスン &nbsp;&middot;&nbsp; <a href="mailto:yuki.nihongo@gmail.com">お問い合わせ</a></p>
   <p class="footer-links i18n-en">
     <a href="refund-policy.html">Refund & Cancellation Policy</a>
     <a href="privacy-policy.html">Privacy Policy</a>
